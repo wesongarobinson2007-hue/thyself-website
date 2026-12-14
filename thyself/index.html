@@ -31,23 +31,36 @@
                 </div>
             </div>
         </aside>
-        <main class="main-area">
-            <header class="topbar"><button class="icon-button menu-toggle" id="menuToggle">☰</button>
-                <div class="breadcrumb"><span>THYSELF</span><b>/</b><strong id="currentSection">Home</strong></div>
-                <div class="top-actions"><span id="todayLabel"></span><button class="icon-button"
-                        id="themeToggle">◐</button>
-                    <div class="top-avatar">Y</div>
-                </div>
-            </header>
-            <main id="pageContent" class="page-content"></main>
-            <footer class="footer"><span>THYSELF © <span id="year"></span></span><span>Designed for intentional
-                    living.</span><span>THE ART OF BECOMING</span></footer>
-        </main>
+
+        
+
+
+    </div>
+    <main class="main-area">
+        <header class="topbar"><button class="icon-button menu-toggle" id="menuToggle">☰</button>
+            <div class="breadcrumb"><span>THYSELF</span><b>/</b><strong id="currentSection">Home</strong></div>
+            <div class="top-actions"><span id="todayLabel"></span><button class="icon-button"
+                    id="themeToggle">◐</button>
+                <div class="top-avatar">Y</div>
+                <div class="sidebar-footer">
+            <button id="logoutButton" class="logout-button" type="button" aria-label="Log out of THYSELF">
+                <span class="logout-icon" aria-hidden="true">
+                    ↪
+                </span>
+
+                <span>Log Out</span>
+            </button>
+        </div>
+            </div>
+        </header>
+        <main id="pageContent" class="page-content"></main>
+        <footer class="footer"><span>THYSELF © <span id="year"></span></span><span>Designed for intentional
+                living.</span><span>THE ART OF BECOMING</span></footer>
+    </main>
     </div>
     <div id="toast" class="toast" role="status"></div>
-
     <script src="app.js"></script>
-    
+    <script type="module" src="dashboard-auth.js"></script>
 </body>
 
 </html>
