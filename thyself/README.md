@@ -1,31 +1,30 @@
 # THYSELF — The Art of Becoming
 
-A responsive 18-section personal growth and lifestyle management website template built with plain HTML, CSS and JavaScript.
+A responsive, browser-based personal development dashboard with Supabase authentication and a hybrid Smart Timetable generator.
 
 ## Run locally
-1. Extract `thyself-website.zip`.
-2. Open the `thyself` folder.
-3. Open `index.html` in a browser, or use VS Code Live Server.
-4. No build tools or package installation are required.
 
-## Pages
-Home, Dashboard, Daily Routine, 100-Day Challenge, Skincare & Grooming, Fitness & Movement, Nutrition & Hydration, Sleep & Recovery, Spiritual Growth, Academics, Skills & Career, Business, Finance, Reading & Knowledge, Digital Wellness, Lifestyle & Environment, Relationships, Recreation & Hobbies, Goals & Insights, plus Settings & Preferences.
+Open this folder in VS Code and use Live Server to serve `index.html`. Supabase authentication should be tested through the configured local redirect URL; do not open the site using `file://`.
 
-## Included functionality
-- Responsive navigation and mobile sidebar
-- Light/dark theme
-- 20-habit daily checklist
-- Section-specific action checklists and personal notes
-- Task capture and completion
-- Daily reflection and weekly review
-- Goal tracking
-- Expense log in KSh
-- Local browser persistence via localStorage
-- JSON export/import backup
+## Smart Timetable v2.0
 
-## Important
-This is a front-end starter template. Data is stored in the current browser only. It does not yet include user accounts, cloud sync, server-side storage, payments, reminders or multi-user data separation.
+Open **Smart Timetable** in the dashboard navigation. The feature includes lifestyle assessment, a deterministic weekly scheduling engine, fixed-commitment conflict detection, workload and recovery rules, explanations, a weekly/day view, activity completion and skip logging, manual day/time adjustment, incomplete-session rescheduling, saved templates, JSON backup/import and optional browser reminders.
 
-Before commercial launch, add secure authentication, a backend/database with per-user access controls, server-side validation, privacy and terms pages, accessibility and security testing, error monitoring, backups and deployment automation. Have health-related content reviewed by qualified professionals where appropriate.
+See `SMART-TIMETABLE-GUIDE.md` for usage, installation, data handling and known limitations. Run `node smart-timetable-tests.js` to execute the basic scheduling-engine checks.
 
-Brand: THYSELF — The Art of Becoming. Tagline: Your Life. Your Design. Your Becoming.
+## Data storage
+
+The existing dashboard data and the current timetable prototype use browser `localStorage`. Supabase authentication is present, but timetable records are not yet synced to a cloud database in this release. Export a backup before clearing browser site data or moving to another browser/device.
+
+## Project files
+
+- `index.html` — dashboard structure and script loading.
+- `styles.css` — responsive dashboard and timetable styles.
+- `app.js` — navigation and dashboard modules.
+- `smart-timetable.js` — timetable assessment, scheduling, editing, progress, templates and reminders.
+- `smart-timetable-tests.js` — basic scheduling-engine tests.
+- `auth.html`, `auth.js`, `auth.css`, `dashboard-auth.js` — existing Supabase authentication flow.
+
+
+## THYSELF v3 — Adaptive Intelligence
+See `ADAPTIVE-INTELLIGENCE-GUIDE.md` for installation, data handling, cloud backup and current limitations. Adaptive history is included in the existing Supabase JSON snapshot; no additional SQL migration is needed.

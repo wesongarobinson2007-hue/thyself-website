@@ -1,0 +1,22 @@
+/* Run: node adaptive-intelligence-tests.js */
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const store=new Map(),window={};
+const context={window,localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},Date,Math,console};
+vm.runInNewContext(fs.readFileSync(__dirname+'/adaptive-intelligence.js','utf8'),context);
+const api=window.ThyselfAdaptive;
+assert(api,'adaptive API is exposed');
+const day=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()];
+const event={id:'evt-1',title:'Study session',category:'Academic',start:540,end:600,kind:'activity'};
+window.ThyselfSmartTimetable={backupData:()=>({settings:{result:{schedule:{[day]:[event]}}},progress:{}})};
+api.syncPlanned();
+assert.equal(api.stats().total,1,'creates a dated occurrence from timetable');
+api.record(day,'evt-1','completed',{title:'Study session'});
+assert.equal(api.stats().completed,1,'records completed outcome');
+assert.equal(api.stats().completionRate,100,'calculates completion rate');
+const backup=api.exportData();
+api.importData({schemaVersion:1,occurrences:{},events:[],checkins:{},feedback:[]});
+assert.equal(api.stats().tracked,0,'supports resetting/importing adaptive data');
+api.importData(backup);
+assert.equal(api.stats().completed,1,'restores adaptive data');
+assert(api.insights().length>0,'returns explainable insight');
+console.log('THYSELF Adaptive Intelligence tests passed: 7 checks.');
