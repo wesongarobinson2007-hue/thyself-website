@@ -4,15 +4,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111c24">
+  <meta name="theme-color" content="#142B25">
   <meta name="description" content="Sign in or create your THYSELF account — The Art of Becoming.">
   <title>Welcome to THYSELF</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="design-system.css">
+  <script src="theme-manager.js"></script>
   <script type="module" src="auth.js"></script>
 </head>
 
@@ -35,6 +35,7 @@
     </section>
 
     <section class="form-panel">
+      <button class="icon-button auth-theme-toggle" type="button" data-theme-toggle aria-label="Switch appearance">◐</button>
       <div class="mobile-brand"><span class="brand-mark">T.</span><strong>THYSELF</strong></div>
       <div class="auth-card">
         <div class="form-heading">
